@@ -1,0 +1,26 @@
+project_id = "benchflow"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage", "graphql_public"]
+max_rows = 1000
+
+[db]
+port = 54322
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:4173"
+additional_redirect_urls = ["http://localhost:4173"]
+enable_signup = true
+
+[storage]
+enabled = true
+
+[realtime]
+enabled = true
+
+[functions.research-coach]
+# The handler verifies the user token with GoTrue before reading records through RLS.
+verify_jwt = false
